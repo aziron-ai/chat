@@ -31,7 +31,8 @@ Written 2026-12-21. Read this first if you take the work over. It says what the 
 **Release data:**
 - Release page: https://github.com/aziron-ai/aziron/releases/tag/v0.2.10
 - Files, all under `https://github.com/aziron-ai/aziron/releases/download/v0.2.10/`: `Aziron-0.2.10-arm64.dmg`, `Aziron-0.2.10-x64.dmg`, `Aziron-Setup-0.2.10.exe`, `Aziron-0.2.10-x86_64.AppImage`, `aziron_0.2.10_amd64.deb`, `checksums.txt`
-- Commands: `npx @aziron/aziron` (installs and opens the app); `brew install --cask aziron-ai/aziron/aziron`; `pip install aziron` then `aziron-app install` (a launcher that downloads and verifies the installer). The commands were not run by the designer.
+- Commands, as in the README of `aziron-ai/aziron`: `npx @aziron/aziron install`; `brew install --cask aziron-ai/aziron/aziron` (macOS); `pip install aziron` then `aziron-app install`. The npm and pip packages download the installer for your computer from the release, check its SHA-256 and say how to open it. The commands were not run by the designer.
+- First open of unsigned installers, as in that README: on a Mac, open Aziron once, then System Settings > Privacy & Security > Open Anyway; on Windows, More info > Run anyway; compare the file with `checksums.txt` first.
 
 ## 3. File map
 

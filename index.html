@@ -647,14 +647,14 @@ code,kbd{font-family:var(--mono);font-size:.9em}
 <button role="tab" id="c-brew" aria-controls="cp-brew" aria-selected="false" tabindex="-1">Homebrew</button>
 <button role="tab" id="c-pip" aria-controls="cp-pip" aria-selected="false" tabindex="-1">pip</button>
 </div>
-<div class="cp" id="cp-npm" role="tabpanel" aria-labelledby="c-npm"><pre><span class="d">$ </span>npx @aziron/aziron<small>Installs and opens the app.</small></pre><button class="copy" type="button" data-copy="npx @aziron/aziron" aria-label="Copy the npm command"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div>
+<div class="cp" id="cp-npm" role="tabpanel" aria-labelledby="c-npm"><pre><span class="d">$ </span>npx @aziron/aziron install<small>Downloads the installer for your computer, checks its SHA-256 and tells you how to open it.</small></pre><button class="copy" type="button" data-copy="npx @aziron/aziron install" aria-label="Copy the npm command"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div>
 <div class="cp" id="cp-brew" role="tabpanel" aria-labelledby="c-brew"><pre><span class="d">$ </span>brew install --cask aziron-ai/aziron/aziron<small>Homebrew on macOS.</small></pre><button class="copy" type="button" data-copy="brew install --cask aziron-ai/aziron/aziron" aria-label="Copy the Homebrew command"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div>
 <div class="cp" id="cp-pip" role="tabpanel" aria-labelledby="c-pip"><pre><span class="d">$ </span>pip install aziron
-<span class="d">$ </span>aziron-app install<small>A launcher that downloads and verifies the installer.</small></pre><button class="copy" type="button" data-copy="pip install aziron &amp;&amp; aziron-app install" aria-label="Copy the pip commands"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div>
+<span class="d">$ </span>aziron-app install<small>Downloads the installer for your computer, checks its SHA-256 and tells you how to open it.</small></pre><button class="copy" type="button" data-copy="pip install aziron &amp;&amp; aziron-app install" aria-label="Copy the pip commands"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div>
 </div>
 
 <div class="dnote">
-<p id="unsigned"><svg class="ic" aria-hidden="true"><use href="#i-warn"/></svg><span>The installers aren&rsquo;t signed yet. On macOS you may need System Settings &gt; Privacy &amp; Security &gt; Open Anyway. Windows may show a warning. Compare with <a href="https://github.com/aziron-ai/aziron/releases/download/v0.2.10/checksums.txt">checksums.txt</a>.</span></p>
+<p id="unsigned"><svg class="ic" aria-hidden="true"><use href="#i-warn"/></svg><span>The installers aren&rsquo;t signed yet. Compare the file with <a href="https://github.com/aziron-ai/aziron/releases/download/v0.2.10/checksums.txt">checksums.txt</a> first. On a Mac, open Aziron once, then choose System Settings &gt; Privacy &amp; Security &gt; Open Anyway. On Windows, choose More info &gt; Run anyway.</span></p>
 <p><a href="https://github.com/aziron-ai/aziron/releases/tag/v0.2.10">All files on the release page</a></p>
 </div>
 </div>
