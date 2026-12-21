@@ -1,0 +1,251 @@
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><path d="m7 11 2-2-2-2"/><path d="M11 13h4"/><rect width="18" height="18" x="3" y="3" rx="2"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M12 19V5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+</svg>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="../mock/assets/aziron-icon-128.png" width="26" height="26" alt="">Aziron</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#control">Control</a>
+      <a href="#inside">Inside</a>
+    </nav>
+    <a class="btn btn-s btn-sm" href="#download">Download</a>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav aria-label="Main, small screens">
+        <a href="#how">How it works</a>
+        <a href="#control">Control</a>
+        <a href="#inside">Inside</a>
+        <a href="#facts">What you need to know</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="h1">
+    <div class="wrap">
+      <div class="in">
+        <p class="eyebrow">Aziron 0.2.10</p>
+        <h1 id="h1">Agents work in parallel. Each gets its own project copy.</h1>
+        <p class="lead">Aziron brings the hosted dashboard and Aziron Code together in one desktop app. Aziron Code works in a folder on your computer. Aziron joins the agents&rsquo; work and runs checks. Take back returns the state from before.</p>
+        <div class="cta" id="heroCta">
+          <a class="btn btn-p" href="https://github.com/aziron-ai/aziron/releases/download/v0.2.10/Aziron-0.2.10-arm64.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dl"/></svg><span>Download for macOS (Apple silicon)</span></a>
+          <a class="btn btn-s" href="https://github.com/aziron-ai/aziron/releases/download/v0.2.10/Aziron-0.2.10-x64.dmg">Intel Mac</a>
+        </div>
+        <p class="phone">Aziron is a desktop app. These links are for your computer.</p>
+        <p class="more"><a href="#download">All platforms and install commands</a></p>
+        <p class="fine">Version 0.2.10. Requires an account on an Aziron server. <a href="#unsigned">The installers are not signed yet.</a></p>
+      </div>
+    </div>
+    <div class="scrollcue" aria-hidden="true">SCROLL</div>
+  </section>
+
+  <div class="stagewrap" id="stage">
+    <div class="wrap">
+      <figure class="tilt" id="tilt" aria-labelledby="cap" aria-describedby="desc" style="margin:0">
+        <div class="win" aria-hidden="true">
+          <div class="tb"><i></i><i></i><i></i><span>Aziron</span></div>
+          <div class="body">
+            <div class="rail">
+              <img class="lg" src="../mock/assets/aziron-icon-128.png" alt="">
+              <span class="ic"><svg><use href="#i-spark"/></svg></span>
+              <span class="ic on"><svg><use href="#i-code"/></svg></span>
+              <span class="ic"><svg><use href="#i-bot"/></svg></span>
+              <span class="ic"><svg><use href="#i-globe"/></svg></span>
+            </div>
+            <div class="side">
+              <h3><span class="ch"><svg><use href="#i-code"/></svg></span>Aziron Code</h3>
+              <div class="srch"><svg><use href="#i-search"/></svg>Search sessions<kbd>&#8984;K</kbd></div>
+              <div>
+                <div class="fold"><svg><use href="#i-folder"/></svg><b>orbit-notes</b><span class="n">2</span><small>~/projects/orbit-notes</small></div>
+                <div class="sess on"><span>Fix date parsing bug</span><em>now</em><small><svg style="width:11px;height:11px"><use href="#i-branch"/></svg>fix/date-parsing</small><span class="ad">+14 <span class="d">&minus;3</span></span></div>
+                <div class="sess"><span>Add CSV export</span><em>2 h</em><small><svg style="width:11px;height:11px"><use href="#i-branch"/></svg>main</small><span class="ad">&nbsp;</span></div>
+              </div>
+              <div class="open"><svg><use href="#i-folder"/></svg>Open folder...</div>
+            </div>
+            <div class="main">
+              <div class="pill"><svg style="width:13px;height:13px"><use href="#i-branch"/></svg><span class="br">fix/date-parsing</span><span class="a">+14</span> <span class="d">&minus;3</span><span class="pr">Create PR</span></div>
+              <div class="day">Today</div>
+              <div class="me">Fix the date parsing bug in the importer and add a test.</div>
+              <div class="who"><i><svg style="width:13px;height:13px"><use href="#i-spark"/></svg></i>AZIRON CODE</div>
+              <p class="msg">I&rsquo;ll look for the parser first, change it, and run the tests.</p>
+              <div class="step s1"><span class="si"><svg><use href="#i-term"/></svg></span><b>Found the date parser</b><span class="cm">rg parseDate src</span><span class="ex">exit 0</span><span class="t">0.1 s</span></div>
+              <div class="step s2"><span class="si bad"><svg><use href="#i-term"/></svg></span><b>Tests failed</b><span class="cm">npm test</span><span class="ex bad">exit 1</span><span class="t">2.4 s</span></div>
+              <div class="step s3"><span class="si"><svg><use href="#i-term"/></svg></span><b>Tests passed</b><span class="cm">npm test</span><span class="ex">exit 0</span><span class="t">2.2 s</span></div>
+              <p class="msg l">The parser read day and month the wrong way round. I fixed it in <code>src/dates.js</code> and added a test in <code>test/dates.test.js</code>. The tests pass.</p>
+              <div class="meta">10:42 &middot; worked 31s</div>
+              <div class="comp">
+                <p>What should Aziron do next?</p>
+                <div class="row">
+                  <svg><use href="#i-plus"/></svg>
+                  <span class="mn"><svg><use href="#i-shield"/></svg>Ask<svg style="width:13px;height:13px"><use href="#i-down"/></svg></span>
+                  <span class="sp mn"><svg><use href="#i-spark"/></svg>Model<svg style="width:13px;height:13px"><use href="#i-down"/></svg></span>
+                  <svg class="hide-s"><use href="#i-mic"/></svg>
+                  <span class="send"><svg><use href="#i-up"/></svg></span>
+                </div>
+              </div>
+            </div>
+            <div class="rail r">
+              <span class="ic"><svg><use href="#i-folder"/></svg></span>
+              <span class="ic"><svg><use href="#i-term"/></svg></span>
+              <span class="ic"><svg><use href="#i-bot"/></svg></span>
+              <span class="ic"><svg><use href="#i-globe"/></svg></span>
+            </div>
+          </div>
+        </div>
+        <p class="vh" id="desc">Example Aziron Code session. A person asks for a date parsing fix. The first test run fails. After the change, the tests pass. The message box shows Ask mode.</p>
+        <figcaption class="cap" id="cap"><b>Illustration.</b> The project, messages and timings are examples.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section class="how" id="how" aria-labelledby="how-h">
+    <div class="how-in">
+      <div class="wrap">
+        <div class="how-t" id="howT">
+          <div class="prog" aria-hidden="true"><i></i><b style="top:8%"></b><b style="top:34%"></b><b style="top:60%"></b><b style="top:86%"></b></div>
+          <p class="eyebrow">How it works</p>
+          <h2 id="how-h">Separate copies for parallel work.</h2>
+          <p class="lead">Agents working in parallel each get a separate project copy. Aziron joins their work and runs checks. Up to 6 agents can run at once by default, with a maximum of 12.</p>
+          <ol class="steps" id="steps">
+            <li class="on"><span class="num"><span>01</span> / 04</span><h3>Separate copies.</h3><p>Agents building at the same time each get their own copy of the project.</p></li>
+            <li><span class="num"><span>02</span> / 04</span><h3>Joined work.</h3><p>Aziron joins the changes.</p></li>
+            <li><span class="num"><span>03</span> / 04</span><h3>Checks.</h3><p>Aziron runs checks.</p></li>
+            <li><span class="num"><span>04</span> / 04</span><h3>Take back.</h3><p>Take back restores the previous state.</p></li>
+          </ol>
+          <p class="how-note">An agent never gets more rights than the one that started it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="control" aria-labelledby="control-h">
+    <div class="wrap">
+      <div class="cols">
+        <div class="h">
+          <p class="eyebrow">Control</p>
+          <h2 id="control-h">You decide how much Aziron asks.</h2>
+          <p class="lead">Choose how much Aziron may do.</p>
+        </div>
+        <div>
+          <div class="panel">
+            <div class="tabs" role="tablist" aria-label="Mode">
+              <button role="tab" id="t-ask" aria-controls="p-ask" aria-selected="true">Ask</button>
+              <button role="tab" id="t-auto" aria-controls="p-auto" aria-selected="false" tabindex="-1">Auto</button>
+              <button role="tab" id="t-plan" aria-controls="p-plan" aria-selected="false" tabindex="-1">Plan</button>
+            </div>
+            <div class="tp" id="p-ask" role="tabpanel" aria-labelledby="t-ask">
+              <div><h3>Ask</h3><p>Asks before it changes files and before important commands.</p></div>
+              <div><div class="demo"><div><span class="m">example</span></div><div><span class="k">change</span> src/dates.js</div><div class="w">Aziron asks first.</div><div><span class="m">waiting for your answer</span></div></div></div>
+            </div>
+            <div class="tp" id="p-auto" role="tabpanel" aria-labelledby="t-auto">
+              <div><h3>Auto</h3><p>Asks only for new web sites and a few risky tools.</p></div>
+              <div><div class="demo"><div><span class="m">example</span></div><div><span class="k">change</span> src/dates.js</div><div class="g">Done without asking.</div><div><span class="k">open</span> a new web site</div><div class="w">Aziron asks first.</div></div></div>
+            </div>
+            <div class="tp" id="p-plan" role="tabpanel" aria-labelledby="t-plan">
+              <div><h3>Plan</h3><p>Makes a plan and edits no files.</p></div>
+              <div><div class="demo"><div><span class="m">example</span></div><div>1. Find the date parser</div><div>2. Fix the order of day and month</div><div>3. Add a test</div><div class="m">No files were edited.</div></div></div>
+            </div>
+          </div>
+          <p class="demo-cap">Illustration. The examples show the idea, not exact app text.</p>
+        </div>
+      </div>
+      <ul class="pairs">
+        <li>Plans, to-do lists and questions to you are part of a session.</li>
+        <li>Rewind covers changes made by Aziron&rsquo;s own file tools. It does not cover what a command did.</li>
+        <li>Aziron follows AGENTS.md and CLAUDE.md in your project.</li>
+        <li>The built-in browser can open localhost. In Ask mode, Aziron asks before opening other sites.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="inside" aria-labelledby="inside-h">
+    <div class="wrap cols">
+      <div class="h"><p class="eyebrow">Inside</p><h2 id="inside-h">What is in the app.</h2></div>
+      <dl class="def">
+        <div><dt>Sessions</dt><dd>Sessions are stored on your computer.</dd></div>
+        <div><dt>Project tools</dt><dd>Supports Git, skills, command hooks and local MCP servers.</dd></div>
+        <div><dt>Browser</dt><dd>A built-in browser.</dd></div>
+        <div><dt>Terminals</dt><dd>Your own terminals are inside the app. The model cannot see them.</dd></div>
+        <div><dt>Files</dt><dd>Reads Office and PDF files and web pages.</dd></div>
+        <div><dt>Atlas</dt><dd>Atlas code intelligence is an optional download inside the app.</dd></div>
+        <div><dt>Dashboard</dt><dd>The app also shows the hosted Aziron dashboard.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec" id="facts" aria-labelledby="facts-h">
+    <div class="wrap cols">
+      <div class="h"><p class="eyebrow">Facts</p><h2 id="facts-h">What you need to know.</h2></div>
+      <div class="facts">
+        <p><b>You need an account.</b>You need an account on an Aziron server. Enter the server address when you sign in.</p>
+        <p><b>Model requests go through the Aziron server.</b>Aziron sends model requests to the server you signed in to.</p>
+        <p><b>Data on your computer.</b>Sessions are stored on your computer. The sign-in token is kept in the system password store.</p>
+        <p><b>The installers are not signed yet.</b>macOS and Windows may show a warning. See Downloads.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="download" aria-labelledby="dl-h">
+    <div class="wrap">
+      <div class="dl-head">
+        <p class="eyebrow">Downloads</p>
+        <h2 id="dl-h">Download Aziron.</h2>
+        <p class="lead">Version 0.2.10. Available for macOS, Windows and Linux.</p>
+        <p class="phone">Aziron is a desktop app. These links are for your computer.</p>
+      </div>
+      <table class="dl" id="dlTable">
+        <caption>Installers for Aziron 0.2.10</caption>
+        <thead><tr><th scope="col">System</th><th scope="col">File</th><th scope="col">Download</th></tr></thead>
+        <tbody>
+          <tr data-g="mac"><th scope="row">macOS 13 or newer, Apple silicon<span class="sug">Suggested for you</span></th><td class="f">Aziron-0.2.10-arm64.dmg</td><td><a class="btn btn-s btn-sm" href="https://github.com/aziron-ai/aziron/releases/download/v0.2.10/Aziron-0.2.10-arm64.dmg" aria-label="Download Aziron for macOS, Apple silicon (.dmg)">Download .dmg</a></td></tr>
+          <tr data-g="mac"><th scope="row">macOS 13 or newer, Intel<span class="sug">Suggested for you</span></th><td class="f">Aziron-0.2.10-x64.dmg</td><td><a class="btn btn-s btn-sm" href="https://github.com/aziron-ai/aziron/releases/download/v0.2.10/Aziron-0.2.10-x64.dmg" aria-label="Download Aziron for macOS, Intel (.dmg)">Download .dmg</a></td></tr>
+          <tr data-g="win"><th scope="row">Windows, x64<span class="sug">Suggested for you</span></th><td class="f">Aziron-Setup-0.2.10.exe</td><td><a class="btn btn-s btn-sm" href="https://github.com/aziron-ai/aziron/releases/download/v0.2.10/Aziron-Setup-0.2.10.exe" aria-label="Download Aziron for Windows, x64 (.exe)">Download .exe</a></td></tr>
+          <tr data-g="linux"><th scope="row">Linux, x64, AppImage<span class="sug">Suggested for you</span></th><td class="f">Aziron-0.2.10-x86_64.AppImage</td><td><a class="btn btn-s btn-sm" href="https://github.com/aziron-ai/aziron/releases/download/v0.2.10/Aziron-0.2.10-x86_64.AppImage" aria-label="Download Aziron for Linux, x64 (.AppImage)">Download .AppImage</a></td></tr>
+          <tr data-g="linux"><th scope="row">Linux, x64, Debian package<span class="sug">Suggested for you</span></th><td class="f">aziron_0.2.10_amd64.deb</td><td><a class="btn btn-s btn-sm" href="https://github.com/aziron-ai/aziron/releases/download/v0.2.10/aziron_0.2.10_amd64.deb" aria-label="Download Aziron for Linux, x64 (.deb)">Download .deb</a></td></tr>
+        </tbody>
+      </table>
+      <p class="unsigned" id="unsigned">The installers aren&rsquo;t signed yet. On macOS, you may need System Settings &gt; Privacy &amp; Security &gt; &ldquo;Open Anyway&rdquo;. Windows may show a warning. See <a href="https://github.com/aziron-ai/aziron/releases/download/v0.2.10/checksums.txt">checksums.txt</a>.</p>
+      <div class="cmds">
+        <div class="cmd"><span class="n">npm</span><div><code>npx @aziron/aziron</code><small>Installs and opens the app.</small></div><button class="copy" type="button" data-copy="npx @aziron/aziron">Copy</button></div>
+        <div class="cmd"><span class="n">Homebrew</span><div><code>brew install --cask aziron-ai/aziron/aziron</code></div><button class="copy" type="button" data-copy="brew install --cask aziron-ai/aziron/aziron">Copy</button></div>
+        <div class="cmd"><span class="n">pip</span><div><code>pip install aziron</code> then <code>aziron-app install</code><small>A launcher that downloads and verifies the installer.</small></div><button class="copy" type="button" data-copy="pip install aziron &amp;&amp; aziron-app install">Copy</button></div>
+      </div>
+      <p class="rel"><a href="https://github.com/aziron-ai/aziron/releases/tag/v0.2.10">All files on the release page</a></p>
+      <div class="end">
+        <p>Download Aziron.</p>
+        <a class="btn btn-p" href="#dlTable">View all downloads</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="v">Aziron 0.2.10</span>
+    <a href="https://github.com/aziron-ai/aziron/releases/tag/v0.2.10">Release page</a>
+    <a href="https://github.com/aziron-ai/aziron/releases/download/v0.2.10/checksums.txt">checksums.txt</a>
+    <a href="#facts">What you need to know</a>
+  </div>
+</footer>
+<p class="vh" id="live" aria-live="polite"></p>

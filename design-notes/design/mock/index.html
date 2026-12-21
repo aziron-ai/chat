@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aziron: parallel coding agents, each in its own project copy</title>
+<meta name="description" content="Aziron is a desktop app with the hosted Aziron dashboard and Aziron Code, a coding agent that works in a folder on your computer.">
+<meta name="color-scheme" content="light dark">
+<style>
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/inter-latin-wght-normal.woff2") format("woff2")}
+:root{
+  --bg:oklch(0.984 0.003 248);--text:oklch(0.208 0.04 266);--muted:oklch(0.46 0.035 262);
+  --card:#fff;--border:oklch(0.929 0.013 255);--primary:oklch(0.511 0.262 269.3);--on-primary:#fff;
+  --link:#3443f9;--ok:#056b40;--warn:#93370d;--code-bg:#020617;--code-text:#e2e8f0;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --wrap:1200px;--pad:clamp(20px,4vw,40px);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:oklch(0.2101 0.0318 264.6645);--text:oklch(0.9842 0.0034 247.8575);--muted:oklch(0.76 0.025 258);
+    --card:oklch(0.25 0.03 265);--border:oklch(0.33 0.03 265);--primary:oklch(0.5461 0.2152 262.8809);--link:#8fa0ff;--ok:#42c58a;--warn:#ff9b70}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.55 var(--sans);font-feature-settings:"cv11","ss03";-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--text);color:var(--bg);padding:10px 14px;border-radius:8px;z-index:10}
+.skip:focus{top:12px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:calc(var(--wrap) + 2*var(--pad));margin:0 auto;padding:0 var(--pad)}
+
+/* header */
+.top{border-bottom:1px solid var(--border)}
+.top .wrap{display:flex;align-items:center;gap:28px;min-height:64px;padding-top:8px;padding-bottom:8px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:650;font-size:19px;letter-spacing:-.02em}
+.brand img{width:28px;height:28px;display:block}
+.nav{display:flex;gap:24px;margin-left:12px}
+.nav a{color:var(--muted);text-decoration:none;font-size:15px;padding:6px 0}
+.nav a:hover{color:var(--text);text-decoration:underline;text-underline-offset:6px}
+.top .btn{margin-left:auto}
+.menu{display:none;margin-left:auto;position:relative}
+.menu summary{list-style:none;cursor:pointer;padding:8px 12px;border:1px solid oklch(0.63 0.03 260);border-radius:8px;font-size:14px;font-weight:550}
+.menu summary::-webkit-details-marker{display:none}
+.menu[open] summary{background:var(--card)}
+.menu nav{position:absolute;right:0;top:calc(100% + 8px);background:var(--card);border:1px solid var(--border);border-radius:12px;padding:8px;display:grid;min-width:200px;z-index:5}
+.menu nav a{padding:10px 12px;color:var(--text);text-decoration:none;border-radius:8px}
+.menu nav a:hover{background:var(--bg)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font:600 15px/1 var(--sans);text-decoration:none;border:1px solid transparent;white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.btn-p{background:var(--primary);color:var(--on-primary)}
+.btn-p:hover{filter:brightness(1.1)}
+.btn-s{background:transparent;color:var(--text);border-color:oklch(0.63 0.03 260)}
+.btn-s:hover{background:var(--card)}
+.btn-sm{min-height:36px;padding:0 14px;font-size:14px}
+.btn .q{font-weight:450}
+
+/* hero */
+.hero{padding:clamp(40px,6vw,72px) 0 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:end}
+h1{margin:0;font-size:clamp(34px,5vw,68px);line-height:1.04;letter-spacing:-.032em;font-weight:650;text-wrap:balance}
+.lead{margin:0 0 20px;font-size:clamp(16px,1.35vw,18px);line-height:1.55;color:var(--muted);max-width:44ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.more{margin:14px 0 0;font-size:14px;color:var(--muted)}
+.more a{font-weight:550}
+.fine{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.fine a{color:inherit}
+.phone{display:none;margin:12px 0 0;font-size:14px;color:var(--muted)}
+
+/* product drawing */
+.stage{margin:clamp(32px,4.5vw,56px) 0 0}
+.cap{margin:12px 0 0;font-size:13px;color:var(--muted)}
+.cap b{font-weight:600;color:var(--text)}
+.win{--w-bg:oklch(0.984 0.003 248);--w-card:#fff;--w-line:oklch(0.929 0.013 255);--w-text:oklch(0.208 0.04 266);--w-mute:oklch(0.52 0.03 262);--w-pri:oklch(0.511 0.262 269.3);--w-ok:#056b40;--w-err:#b42318;
+  min-height:640px;border:1px solid var(--w-line);border-radius:14px;overflow:hidden;background:var(--w-bg);color:var(--w-text);font:400 13px/1.5 var(--sans);
+  display:grid;grid-template-rows:34px 1fr;box-shadow:0 1px 2px rgb(2 6 23/.06),0 24px 60px -24px rgb(2 6 23/.28);user-select:none;cursor:default}
+.win svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tb{display:flex;align-items:center;gap:7px;padding:0 12px;background:var(--w-card);border-bottom:1px solid var(--w-line);font-weight:600;font-size:12.5px}
+.tb i{width:11px;height:11px;border-radius:50%;display:block}
+.tb i:nth-child(1){background:#ff5f57}.tb i:nth-child(2){background:#febc2e}.tb i:nth-child(3){background:#28c840}
+.tb span{margin-left:8px}
+.body{display:grid;grid-template-columns:48px 264px minmax(0,1fr) 44px;min-height:0}
+.rail{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0;background:var(--w-bg);border-right:1px solid var(--w-line);color:var(--w-mute)}
+.rail.r{border-right:0;border-left:1px solid var(--w-line)}
+.rail .lg{width:26px;height:26px;margin-bottom:8px}
+.rail .ic{width:32px;height:32px;border-radius:8px;display:grid;place-items:center}
+.rail .ic.on{background:oklch(0.93 0.04 268);color:var(--w-pri)}
+.side{background:oklch(0.972 0.005 250);border-right:1px solid var(--w-line);padding:12px 12px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.side h3{margin:0;display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:650}
+.side h3 .ch{width:26px;height:26px;border-radius:7px;background:oklch(0.93 0.04 268);color:var(--w-pri);display:grid;place-items:center}
+.srch{display:flex;align-items:center;gap:8px;border:1px solid var(--w-line);background:var(--w-card);border-radius:9px;padding:7px 10px;color:var(--w-mute)}
+.srch kbd{margin-left:auto;font:500 10.5px var(--mono);background:var(--w-bg);border-radius:5px;padding:1px 5px}
+.fold{display:grid;grid-template-columns:auto 1fr auto;gap:2px 8px;align-items:center;font-size:13px}
+.fold b{font-weight:600}
+.fold small{grid-column:2;font:11px var(--mono);color:var(--w-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fold .n{font-size:11px;color:var(--w-mute)}
+.sess{margin:2px 0 0 14px;padding:7px 8px;border-radius:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;font-size:12.5px}
+.sess>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sess.on{background:oklch(0.95 0.025 268);color:var(--w-pri)}
+.sess small{font:11px var(--mono);color:var(--w-mute);display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;min-width:0}
+.sess em{font-style:normal;font-size:11px;color:var(--w-mute);text-align:right}
+.sess .ad{font:11px var(--mono);color:var(--w-ok);text-align:right}
+.sess .ad .d{color:var(--w-err)}
+.open{display:flex;align-items:center;gap:8px;color:var(--w-mute);padding:4px 2px}
+.main{position:relative;display:flex;flex-direction:column;min-width:0;padding:0 26px}
+.pill{align-self:flex-end;max-width:100%;min-width:0;margin-top:14px;display:flex;align-items:center;gap:8px;background:var(--w-card);border:1px solid var(--w-line);border-radius:999px;padding:4px 4px 4px 12px;font:12px var(--mono);box-shadow:0 4px 14px -6px rgb(2 6 23/.2)}
+.pill .a{color:var(--w-ok)}.pill .d{color:var(--w-err)}
+.pill .br{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pill .a,.pill .d,.pill .pr{flex:none;white-space:nowrap}
+.pill .pr{font:600 12.5px var(--sans);background:var(--w-pri);color:#fff;border-radius:999px;padding:5px 12px}
+.day{margin:14px 0 0;display:flex;align-items:center;gap:14px;color:var(--w-mute);font-size:12px}
+.day::before,.day::after{content:"";height:1px;background:var(--w-line);flex:1}
+.me{align-self:flex-end;margin-top:22px;background:var(--w-pri);color:#fff;padding:9px 15px;border-radius:12px;font-size:13.5px;max-width:70%}
+.who{display:flex;align-items:center;gap:9px;margin-top:22px;font:650 12.5px var(--sans);letter-spacing:.03em}
+.who i{width:22px;height:22px;border-radius:50%;background:oklch(0.93 0.04 268);color:var(--w-pri);display:grid;place-items:center}
+.msg{margin:10px 0 0;font-size:14px;line-height:1.6;max-width:68ch}
+.win code{font:12px var(--mono);background:oklch(0.95 0.008 255);padding:1px 6px;border-radius:5px}
+.step{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:13px;min-width:0}
+.step .si{width:24px;height:24px;border-radius:6px;background:oklch(0.95 0.04 160);color:var(--w-ok);display:grid;place-items:center;flex:none}
+.step .si.bad{background:oklch(0.95 0.03 30);color:var(--w-err)}
+.step b{font-weight:600;white-space:nowrap}
+.step .cm{font:12px var(--mono);color:var(--w-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.step .ex{font:12px var(--mono);color:var(--w-mute);white-space:nowrap;flex:none;background:oklch(0.95 0.008 255);padding:1px 6px;border-radius:5px}
+.step .ex.bad{background:oklch(0.95 0.03 30);color:var(--w-err)}
+.step .t{margin-left:auto;font:12px var(--mono);color:var(--w-mute);white-space:nowrap}
+.meta{margin:14px 0 16px;font-size:12px;color:var(--w-mute)}
+.comp{margin:auto 0 12px;border:1px solid oklch(0.75 0.03 262);border-radius:12px;background:var(--w-card);padding:12px 14px 10px}
+.comp p{margin:0 0 20px;color:var(--w-mute);font-size:14px}
+.comp .row{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--w-text)}
+.comp .mn{display:flex;align-items:center;gap:6px}
+.comp .sp{margin-left:auto}
+.comp .send{width:30px;height:30px;border-radius:50%;background:var(--w-pri);color:#fff;display:grid;place-items:center}
+@media (prefers-reduced-motion:no-preference){
+  .step,.msg.l,.meta{animation:rise .5s ease both}
+  .s1{animation-delay:.15s}.s2{animation-delay:.45s}.s3{animation-delay:.75s}.msg.l{animation-delay:1s}.meta{animation-delay:1.1s}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+
+/* responsive */
+@media (max-width:1100px){.hero-grid{grid-template-columns:1fr;align-items:start;gap:22px}}
+@media (max-width:560px),(hover:none) and (pointer:coarse){.phone{display:block}}
+@media (max-width:370px){.btn .q{display:block}}
+@media (max-width:420px){.btn{white-space:normal;text-align:center;justify-content:center;padding:10px 14px;line-height:1.25}}
+@media (max-width:1100px){.body{grid-template-columns:48px 248px minmax(0,1fr) 0}.rail.r{display:none}}
+@media (max-width:860px){.nav{display:none}.menu{display:block;margin-left:0}.top .btn{margin-left:auto}.top .wrap{gap:12px}.hero-grid{grid-template-columns:1fr;align-items:start;gap:22px}
+  .body{grid-template-columns:minmax(0,1fr)}.rail,.side{display:none}.win{height:auto;min-height:560px}.main{padding:0 16px}}
+@media (max-width:560px){
+  .top .wrap{gap:10px;min-height:60px}
+  .pill{font-size:11.5px}
+  .day{margin-top:14px}.me{max-width:88%}.step{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:2px 10px}.step .si{grid-column:1;grid-row:1/3;align-self:start}.step b{grid-column:2;grid-row:1}.step .t{grid-column:3;grid-row:1;margin:0}.step .cm{grid-column:2;grid-row:2;display:block}.step .ex{grid-column:3;grid-row:2;justify-self:end}.cta .btn{flex:1 1 100%;justify-content:center}
+  .step b{white-space:normal}.hero-grid{gap:18px}.comp .row{gap:10px}.comp .hide-s{display:none}.msg{font-size:13.5px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><path d="m7 11 2-2-2-2"/><path d="M11 13h4"/><rect width="18" height="18" x="3" y="3" rx="2"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M12 19V5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/aziron-icon-128.png" width="28" height="28" alt="">Aziron</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#control">Control</a>
+    </nav>
+    <a class="btn btn-s btn-sm" href="#download">Download</a>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav aria-label="Main, small screens">
+        <a href="#how">How it works</a>
+        <a href="#control">Control</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap">
+      <div class="hero-grid">
+        <h1 id="h1">Agents work in parallel. Each gets its own project copy.</h1>
+        <div>
+          <p class="lead">Aziron brings the hosted dashboard and Aziron Code together in one desktop app. Aziron Code works in a folder on your computer. Aziron joins the agents&rsquo; work and runs checks. Take back returns the state from before.</p>
+          <div class="cta">
+            <a class="btn btn-p" href="#download"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dl"/></svg><span>Download for macOS <span class="q">(Apple silicon)</span></span></a>
+            <a class="btn btn-s" href="#download">Intel Mac</a>
+          </div>
+          <p class="phone">Aziron is a desktop app. These links are for your computer.</p>
+          <p class="more"><a href="#download">All platforms and install commands</a></p>
+          <p class="fine">Version 0.2.10. Requires an account on an Aziron server. <a href="#unsigned">The installers are not signed yet.</a></p>
+        </div>
+      </div>
+
+      <figure class="stage" aria-labelledby="cap" aria-describedby="desc">
+        <div class="win" aria-hidden="true">
+          <div class="tb"><i></i><i></i><i></i><span>Aziron</span></div>
+          <div class="body">
+            <div class="rail">
+              <img class="lg" src="assets/aziron-icon-128.png" alt="">
+              <span class="ic"><svg><use href="#i-spark"/></svg></span>
+              <span class="ic on"><svg><use href="#i-code"/></svg></span>
+              <span class="ic"><svg><use href="#i-bot"/></svg></span>
+              <span class="ic"><svg><use href="#i-globe"/></svg></span>
+            </div>
+            <div class="side">
+              <h3><span class="ch"><svg><use href="#i-code"/></svg></span>Aziron Code</h3>
+              <div class="srch"><svg><use href="#i-search"/></svg>Search sessions<kbd>&#8984;K</kbd></div>
+              <div>
+                <div class="fold"><svg><use href="#i-folder"/></svg><b>orbit-notes</b><span class="n">2</span><small>~/projects/orbit-notes</small></div>
+                <div class="sess on"><span>Fix date parsing bug</span><em>now</em><small><svg style="width:11px;height:11px"><use href="#i-branch"/></svg>fix/date-parsing</small><span class="ad">+14 <span class="d">&minus;3</span></span></div>
+                <div class="sess"><span>Add CSV export</span><em>2 h</em><small><svg style="width:11px;height:11px"><use href="#i-branch"/></svg>main</small><span class="ad">&nbsp;</span></div>
+              </div>
+              <div class="open"><svg><use href="#i-folder"/></svg>Open folder...</div>
+            </div>
+            <div class="main">
+              <div class="pill"><svg style="width:13px;height:13px"><use href="#i-branch"/></svg><span class="br">fix/date-parsing</span><span class="a">+14</span> <span class="d">&minus;3</span><span class="pr">Create PR</span></div>
+              <div class="day">Today</div>
+              <div class="me">Fix the date parsing bug in the importer and add a test.</div>
+              <div class="who"><i><svg style="width:13px;height:13px"><use href="#i-spark"/></svg></i>AZIRON CODE</div>
+              <p class="msg">I&rsquo;ll look for the parser first, change it, and run the tests.</p>
+              <div class="step s1"><span class="si"><svg><use href="#i-term"/></svg></span><b>Found the date parser</b><span class="cm">rg parseDate src</span><span class="ex">exit 0</span><span class="t">0.1 s</span></div>
+              <div class="step s2"><span class="si bad"><svg><use href="#i-term"/></svg></span><b>Tests failed</b><span class="cm">npm test</span><span class="ex bad">exit 1</span><span class="t">2.4 s</span></div>
+              <div class="step s3"><span class="si"><svg><use href="#i-term"/></svg></span><b>Tests passed</b><span class="cm">npm test</span><span class="ex">exit 0</span><span class="t">2.2 s</span></div>
+              <p class="msg l">The parser read day and month the wrong way round. I fixed it in <code>src/dates.js</code> and added a test in <code>test/dates.test.js</code>. The tests pass.</p>
+              <div class="meta">10:42 &middot; worked 31s</div>
+              <div class="comp">
+                <p>What should Aziron do next?</p>
+                <div class="row">
+                  <svg><use href="#i-plus"/></svg>
+                  <span class="mn"><svg><use href="#i-shield"/></svg>Ask<svg style="width:13px;height:13px"><use href="#i-down"/></svg></span>
+                  <span class="sp mn"><svg><use href="#i-spark"/></svg>Model<svg style="width:13px;height:13px"><use href="#i-down"/></svg></span>
+                  <svg class="hide-s"><use href="#i-mic"/></svg>
+                  <span class="send"><svg><use href="#i-up"/></svg></span>
+                </div>
+              </div>
+            </div>
+            <div class="rail r">
+              <span class="ic"><svg><use href="#i-folder"/></svg></span>
+              <span class="ic"><svg><use href="#i-term"/></svg></span>
+              <span class="ic"><svg><use href="#i-bot"/></svg></span>
+              <span class="ic"><svg><use href="#i-globe"/></svg></span>
+            </div>
+          </div>
+        </div>
+        <p class="vh" id="desc">Example Aziron Code session. A person asks for a date parsing fix. The first test run fails. After the change, the tests pass. The message box shows Ask mode.</p>
+        <figcaption class="cap" id="cap"><b>Illustration.</b> The project, messages and timings are examples.</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+</body>
+</html>
