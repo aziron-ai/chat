@@ -1,6 +1,6 @@
 # Handout: Aziron marketing site, design work
 
-**Update 2026-12-21:** the owner rejected the cinematic prototype (the particle graphic did not look like the logo; "How it works" was dropped). The new direction is a product site in `design/v2/`; read `design/v2/README.md` first. The rest of this file describes the earlier prototype.
+**Update 2026-12-21:** the owner rejected the cinematic prototype (the particle graphic did not look like the logo; "How it works" was dropped). The owner then accepted a product-site redesign, which is now the real site at the repository root (`index.html`, `assets/`); read `design/SITE.md` first. The rest of this file describes the earlier prototype.
 
 Written 2026-12-21. Read this first if you take the work over. It says what the job is, what is fixed, where everything lies, how to build and test, and what is left.
 

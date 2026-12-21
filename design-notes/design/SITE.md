@@ -1,17 +1,18 @@
-# v2: product site redesign
+# The site: product page redesign
 
-Written 2026-12-21. Replaces the cinematic prototype in `../prototype/` as the proposed direction. The old prototype is kept for reference.
+Written 2026-12-21. The owner accepted this design as the real site. It lives at the repository root (`index.html`, `assets/`) and replaces the cinematic prototype in `prototype/`, which is kept for reference.
 
 ## What changed and why
 
-- **Logo graphic.** The particle triangle in the prototype did not look like the Aziron logo. `assets/aziron-mark.svg` is a vector trace of `../mock/assets/aziron-icon-128.png`: the rounded triangle, the gap, the light wave and the dark inner wave, with a transparent gap so it sits on any background. The hero uses it large and dimmed, so the whole first screen sits inside the "A"; nav, app window, data diagram, closing section and favicon use it at small sizes.
+- **Logo graphic.** The particle triangle in the prototype did not look like the Aziron logo. `assets/aziron-mark.svg` (repository root) is a vector trace of `mock/assets/aziron-icon-128.png`: the rounded triangle, the gap, the light wave and the dark inner wave, with a transparent gap so it sits on any background. The hero uses it large and dimmed, so the whole first screen sits inside the "A"; nav, app window, data diagram, closing section and favicon use it at small sizes.
 - **No three.js.** The scene (140 KB gzip) and the scroll-driven "How it works" story are gone. Motion is CSS only: the mark rises in, the app window flattens as you scroll, agent progress bars move. All of it stops under `prefers-reduced-motion`.
 - **Product-site structure.** Hero with the app window, Parallel agents (with an Agents panel), Modes (Ask / Auto / Plan with a preview), Features grid, Your data (computer and server diagram), Download, closing call to action, footer.
-- **Copy** uses only the facts in `../../HANDOUT.md` section 2. Every example screen is marked as an illustration.
+- **Copy** uses only the facts in `../HANDOUT.md` section 2. Every example screen is marked as an illustration.
 
-## Files
+## Files (repository root)
 
 ```
+.nojekyll                          GitHub Pages serves the files as they are
 index.html                         the whole page: HTML, CSS, a small script (no build step)
 assets/aziron-mark.svg             the logo as vector
 assets/inter-latin-wght-normal.woff2, Inter-LICENSE.txt
