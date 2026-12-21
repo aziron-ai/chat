@@ -1,0 +1,5 @@
+# downloaded tools, restore with npm (see HANDOUT.md section 4)
+design/dl-three/
+design/dl-pw/
+node_modules/
+.DS_Store

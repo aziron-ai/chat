@@ -1,0 +1,88 @@
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var clamp=function(v){return Math.min(1,Math.max(0,v))};
+  var how=$('#how'),steps=$$('#steps li'),dots=$$('.prog b'),prog=$('.prog i'),tilt=$('#tilt'),stage=$('#stage');
+  var intro=reduced?1:0,t0=performance.now(),howQ=0,scrollP=0;
+
+  function measure(){
+    var vh=innerHeight,y=scrollY,top=how.offsetTop,h=how.offsetHeight;
+    var before=clamp(y/Math.max(1,top-vh*0.2));
+    howQ=clamp((y-top)/Math.max(1,h-vh));
+    scrollP=y<top?0.3*before:0.3+0.7*howQ;
+    if(y>=top+h-vh)scrollP=1;
+    var r=stage.getBoundingClientRect();
+    var lv=reduced?1:clamp(1-(r.top-vh*0.12)/(vh*0.6));
+    tilt.style.setProperty('--lv',lv.toFixed(3));
+    var idx=howQ<0.28?0:howQ<0.5?1:howQ<0.72?2:3;
+    if(!document.documentElement.classList.contains('js'))idx=-1;
+    steps.forEach(function(li,i){li.classList.toggle('on',i===idx)});
+    dots.forEach(function(d,i){d.classList.toggle('on',i<=idx)});
+    $('.prog').style.setProperty('--q',howQ.toFixed(3));
+  }
+  addEventListener('scroll',measure,{passive:true});addEventListener('resize',measure);measure();
+
+  function getProgress(){
+    if(intro<1){intro=Math.min(1,(performance.now()-t0)/1800)}
+    return Math.max(scrollP,0.07*intro);
+  }
+
+  /* load the 3D scene after first paint */
+  addEventListener('load',function(){
+    var s=document.createElement('script');s.src='assets/scene.js';
+    s.onload=function(){try{window.AzScene.startScene($('#gl'),getProgress,reduced)}catch(e){document.documentElement.classList.add('nogl')}};
+    s.onerror=function(){document.documentElement.classList.add('nogl')};
+    document.body.appendChild(s);
+  });
+
+  /* mode tabs */
+  var tabs=$$('[role=tab]'),panels=$$('[role=tabpanel]');
+  function pick(i,focus){
+    tabs.forEach(function(t,j){t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1;panels[j].hidden=j!==i});
+    if(focus)tabs[i].focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){pick(i)});
+    t.addEventListener('keydown',function(e){
+      var n=tabs.length,k=e.key,j=-1;
+      if(k==='ArrowRight')j=(i+1)%n;else if(k==='ArrowLeft')j=(i+n-1)%n;else if(k==='Home')j=0;else if(k==='End')j=n-1;
+      if(j>=0){e.preventDefault();pick(j,true)}
+    });
+  });
+  pick(0);
+
+  /* copy buttons */
+  $$('.copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      var txt=b.getAttribute('data-copy'),done=function(){b.textContent='Copied';$('#live').textContent='Copied: '+txt;setTimeout(function(){b.textContent='Copy'},1800)};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,done)}
+      else{var a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()}
+    });
+  });
+
+  /* suggest the visitor's system; never guess the Mac chip */
+  var ua=navigator.userAgent||'',pl=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'';
+  var g=null;
+  if(/Android|iPhone|iPad|iPod|CrOS/.test(ua))g=null;
+  else if(/Win/i.test(pl)||/Windows/.test(ua))g='win';
+  else if(/Mac/i.test(pl)||/Macintosh/.test(ua))g='mac';
+  else if(/Linux|X11/.test(ua)||/Linux/i.test(pl))g='linux';
+  if(g){
+    var tb=$('#dlTable tbody'),rows=$$('tr',tb);
+    rows.filter(function(r){return r.dataset.g===g}).reverse().forEach(function(r){r.classList.add('is-sug');tb.insertBefore(r,tb.firstChild)});
+    var base='https://github.com/aziron-ai/aziron/releases/download/v0.2.10/',c=$('#heroCta');
+    if(g==='win')c.innerHTML='<a class="btn btn-p" href="'+base+'Aziron-Setup-0.2.10.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dl"/></svg><span>Download for Windows</span></a><a class="btn btn-s" href="#download">Other systems</a>';
+    if(g==='linux')c.innerHTML='<a class="btn btn-p" href="'+base+'Aziron-0.2.10-x86_64.AppImage"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dl"/></svg><span>Download for Linux (AppImage)</span></a><a class="btn btn-s" href="'+base+'aziron_0.2.10_amd64.deb">Debian package (.deb)</a>';
+  }
+
+  /* reveal on scroll */
+  var rv=$$('.sec .h, .sec .def>div, .sec .facts p, .sec .panel, .pairs li, .dl-head, .cmd, .end');
+  rv.forEach(function(e){e.classList.add('rv')});
+  if(reduced||!('IntersectionObserver' in window)){rv.forEach(function(e){e.classList.add('in')})}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});rv.forEach(function(e){io.observe(e)})}
+  $('.menu').addEventListener('keydown',function(e){if(e.key==='Escape')this.removeAttribute('open')});
+})();
+</script>
+</body>
+</html>

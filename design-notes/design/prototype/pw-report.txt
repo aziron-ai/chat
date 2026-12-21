@@ -1,0 +1,40 @@
+PASS 1440 no console errors/warnings
+PASS 1440 only local requests  [file://]
+PASS 1440 no sideways scroll
+PASS hero H1 sits on the left content edge (x<=200)  [x=120]
+PASS How it works text sits on the left content edge (x<=200)  [x=120]
+PASS 3D script loaded (AzScene) and no nogl
+PASS canvas draws something in the hero (right side)
+PASS app window levels out near the viewport (--lv>0.5)  [--lv=1.000]
+PASS step text follows scroll (0,1,2,3)  [0,1,2,3]
+PASS active step is inside the viewport  [154,522,691,900]
+PASS tabs: Ask selected first, only its panel visible
+PASS tabs: click Auto
+PASS tabs: ArrowRight goes to Plan and moves focus
+PASS tabs: Home goes to Ask
+PASS tabs: End goes to Plan
+PASS downloads: 5 correct links  [5 links]
+PASS downloads: all 5 rows visible
+PASS downloads: Mac suggested first on a Mac UA, both Mac rows  [first rows=mac,mac (host UA)]
+PASS unsigned notice mentions Open Anyway, Windows, checksums.txt
+PASS npm/brew/pip commands present
+PASS copy button copies npm command  [npx @aziron/aziron]
+PASS copy button announces
+PASS header Download button scrolls to #download
+PASS hero "not signed yet" link reaches #unsigned
+     tab order: Skip to content|ring > Aziron|ring > How it works|ring > Control|ring > Inside|ring > Download|ring > Download for macOS (Appl|ring > Intel Mac|ring > All platforms and instal|ring
+PASS keyboard: skip link first, every stop shows a focus ring
+PASS no-JS: 4 steps, 3 panels, 5 download rows visible, no copy buttons  [{"steps":4,"panels":3,"rows":5,"copy":0,"heroLinks":2,"sw":1440,"iw":1440}]
+PASS no-JS: both Mac buttons in the hero
+PASS no-JS: no sideways scroll
+PASS reduced motion: window level, reveals shown, no errors  [{"lv":"1.000","rv":true}]
+PASS Windows UA: hero offers Windows, table starts with Windows row  [Download for Windows]
+PASS 375 no console errors
+PASS 375 no sideways scroll (page is exactly 375 wide)  [375 vs 375]
+PASS 375 nothing outside the screen (outside the window drawing)
+PASS 375 menu opens
+PASS 375 Escape closes the menu
+PASS 375 menu link goes to Control
+PASS 768 no sideways scroll
+
+37/37 checks passed
