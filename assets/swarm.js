@@ -1,5 +1,6 @@
-// Swarm 2: six clouds of particles, one per agent, land one after another and build the Aziron mark.
-// Each row of the agent list turns to "joined" when its own cloud has landed.
+// The Aziron mark as a cloud of particles. It is there from the first frame, out of focus, in its own colours;
+// a bright front crosses it from left to right (the lower arc first) and each particle it reaches snaps into
+// focus with a small spring. One band of light then crosses the finished mark.
 // Used by index.html. gsap and ScrollTrigger are loaded by the page; three.js is loaded here, only when it is needed.
 const root = document.documentElement;
 const hero = document.querySelector('.hero');
@@ -11,10 +12,9 @@ const small = matchMedia('(max-width: 820px)');
 const W = 4.3;            // size of the logo's square in scene units
 const S = 240;            // the logo is read as S x S pixels
 const FOV = 35, CAM = 9;
-const VIS_H = 2 * Math.tan(FOV * Math.PI / 360) * CAM;   // scene units from top to bottom of the canvas
-const STEP = .3, SPREAD = .25, SPAN = 5 * STEP + SPREAD + 1;   // how far apart the six clouds leave
-const landed = g => (g * STEP + SPREAD + .93) / SPAN;          // progress at which cloud g is in place
+const VIS_H = 2 * Math.tan(FOV * Math.PI / 360) * CAM;
 
+const DUR = 2;            // seconds for the sharpening front to cross the mark
 
 // read the logo's pixels so every particle has a place and a colour in it
 async function logoPixels() {
@@ -60,60 +60,34 @@ async function start() {
   parts.sort((a, b) => b.length - a.length);
   const kept = parts.length > 1 && parts[1].length > parts[0].length * .05 ? parts.slice(0, 2) : parts.slice(0, 1);
   const meanY = l => l.reduce((t, q) => t + ((q / S) | 0), 0) / l.length;
-  kept.sort((a, b) => meanY(b) - meanY(a));          // the lower shape is built first
+  kept.sort((a, b) => meanY(b) - meanY(a));          // part 0 is the lower shape
 
-  // six agents: each shape is cut into bands along its length (left to right), one band per agent
-  const band = new Int8Array(S * S).fill(-1), per = 6 / kept.length;
+  // for each pixel of the mark: which shape it is in, and how far along that shape it is from left to right
+  const partOf = new Int8Array(S * S).fill(-1), rankOf = new Float32Array(S * S), all = [];
   kept.forEach((list, k) => {
     const byX = [...list].sort((a, b) => a % S - b % S);
-    byX.forEach((q, r) => { band[q] = k * per + Math.floor(r / byX.length * per); });
+    byX.forEach((q, r) => { partOf[q] = k; rankOf[q] = r / byX.length; all.push(q); });
   });
-  const all = [];
-  for (let q = 0; q < S * S; q++) if (band[q] >= 0) all.push(q);
 
   const N = small.matches ? 7000 : 16000;
   const pos = new Float32Array(N * 3), from = new Float32Array(N * 3), col = new Float32Array(N * 3);
-  const seed = new Float32Array(N), group = new Float32Array(N);
-  const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
+  const seed = new Float32Array(N), delay = new Float32Array(N);
   const box = { l: 9, r: -9, b: 9, t: -9 };   // where the finished mark really ends
-  const cent = Array.from({ length: 6 }, () => ({ x: 0, y: 0, n: 0 }));
-  for (let i = 0; i < N; i++) {
+    for (let i = 0; i < N; i++) {
     const q = all[(Math.random() * all.length) | 0];
-    const jx = Math.random(), jy = Math.random();
-    const tx = ((q % S + jx) / S - .5) * W;
-    const ty = -(((q / S | 0) + jy) / S - .49) * W;
+    const tx = ((q % S + Math.random()) / S - .5) * W;
+    const ty = -(((q / S | 0) + Math.random()) / S - .49) * W;
     box.l = Math.min(box.l, tx); box.r = Math.max(box.r, tx);
     box.b = Math.min(box.b, ty); box.t = Math.max(box.t, ty);
     pos.set([tx, ty, (Math.random() - .5) * .12], i * 3);
     const c = colour(q);
     col.set([c[0] / 255, c[1] / 255, c[2] / 255], i * 3);
-    const g = band[q];
-    cent[g].x += tx; cent[g].y += ty; cent[g].n++;
     seed[i] = Math.random();
-    group[i] = g;
+    // out of focus: a little off its place and well in front of or behind it
+    from.set([tx + (Math.random() - .5) * .8, ty + (Math.random() - .5) * .8, (Math.random() - .5) * 4], i * 3);
+    // the front runs along the lower arc first, then along the peak
+    delay[i] = (partOf[q] === 0 ? rankOf[q] * .5 : .3 + rankOf[q] * .7) * .85 + seed[i] * .15;
   }
-  cent.forEach(c => { if (c.n) { c.x /= c.n; c.y /= c.n; } });
-
-  // each agent's cloud waits on the side its band faces: give the six bands the six places around the mark
-  // that are closest to them in angle (tried over every order, there are only 720)
-  const slots = [0, 1, 2, 3, 4, 5].map(j => -Math.PI + (j + .5) * Math.PI / 3);
-  const off = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
-  const ang = cent.map(c => Math.atan2(c.y, c.x));
-  let best = null, bestCost = Infinity;
-  const tryAll = (order, left) => {
-    if (!left.length) {
-      const cost = order.reduce((t, j, g) => t + off(ang[g], slots[j]), 0);
-      if (cost < bestCost) { bestCost = cost; best = order; }
-      return;
-    }
-    left.forEach(j => tryAll([...order, j], left.filter(x => x !== j)));
-  };
-  tryAll([], [0, 1, 2, 3, 4, 5]);
-  for (let i = 0; i < N; i++) {
-    const a = slots[best[group[i]]];
-    from.set([Math.cos(a) * 3.7 + gauss() * .75, Math.sin(a) * 3.1 + gauss() * .75, gauss() * 1.6], i * 3);
-  }
-
   // fit the mark into the free box the page keeps for it, and lay the still logo exactly under it
   const place = { s: 1, x: 0, y: 0 };
   const fit = () => {
@@ -124,7 +98,7 @@ async function start() {
     place.s = s;
     place.x = ((sx + sr.width / 2) / w - .5) * visW - (box.l + box.r) / 2 * s;
     place.y = (.5 - (sy + sr.height / 2) / h) * VIS_H - (box.b + box.t) / 2 * s;
-    const side = W * s * k;                                     // the logo's whole square, in pixels
+    const side = W * s * k;
     const ox = (place.x / visW + .5) * w, oy = (.5 - place.y / VIS_H) * h;
     Object.assign(ghost.style, {
       left: `${ox - side / 2 - sx}px`, top: `${oy + side * .01 - side / 2 - sy}px`,
@@ -132,7 +106,7 @@ async function start() {
     });
   };
   fit();
-  root.classList.add('build');   // a faint logo shows where the particles will land while three.js loads
+  root.classList.add('build');   // a faint logo holds the place while three.js loads
 
   const THREE = await import('./vendor/three.swarm.min.js');
 
@@ -141,42 +115,38 @@ async function start() {
   geo.setAttribute('aStart', new THREE.BufferAttribute(from, 3));
   geo.setAttribute('aColor', new THREE.BufferAttribute(col, 3));
   geo.setAttribute('aSeed', new THREE.BufferAttribute(seed, 1));
-  geo.setAttribute('aGroup', new THREE.BufferAttribute(group, 1));
+  geo.setAttribute('aDelay', new THREE.BufferAttribute(delay, 1));
 
   const u = {
     uTime: { value: 0 }, uProgress: { value: 0 }, uScatter: { value: 0 }, uAlpha: { value: 0 },
     uSize: { value: 40 }, uHover: { value: 0 }, uMouse: { value: new THREE.Vector2(99, 99) },
-    uFocus: { value: -1 }, uLit: { value: 0 },     // the agent whose row is pointed at
-    uPopG: { value: -1 }, uPop: { value: 0 },      // the agent that has just joined
-    uPopC: { value: new THREE.Vector2() }          // the middle of that agent's band
+    uGlint: { value: -9 }     // a band of light that crosses the mark once it is finished
   };
   const mat = new THREE.ShaderMaterial({
     uniforms: u, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending,
     vertexShader: `
-      uniform float uTime, uProgress, uScatter, uSize, uHover, uFocus, uLit, uPopG, uPop;
-      uniform vec2 uMouse, uPopC;
+      uniform float uTime, uProgress, uScatter, uSize, uHover, uGlint;
+      uniform vec2 uMouse;
       attribute vec3 aStart;
       attribute vec3 aColor;
       attribute float aSeed;
-      attribute float aGroup;
+      attribute float aDelay;
       varying vec3 vColor;
       varying float vT;
+      varying float vA;
       void main() {
-        // the six clouds leave one after another, so each agent lands on its own
-        float p = clamp(uProgress * ${SPAN.toFixed(3)} - (aGroup * ${STEP.toFixed(3)} + aSeed * ${SPREAD.toFixed(3)}), 0., 1.);
+        float p = clamp(uProgress * 3. - aDelay * 2., 0., 1.);
+        float al = 1., sz = 1., glow = 0.;
+        // p runs 0 to 1 for this particle; it lands a little past its place and settles back
         float t = p * p * (3. - 2. * p);
-        // the flight eases in, runs a little past its spot and settles back
-        float q = t - 1.;
-        vec3 pos = mix(aStart, position, 1. + 2.1 * q * q * q + 1.1 * q * q);
-        vec2 dir = normalize(position.xy - aStart.xy + 1e-4);
-        pos.xy += vec2(-dir.y, dir.x) * sin(t * 3.14159) * (aSeed - .5) * 2.2;
+        float blur = 1. - t;
+        float e = 1. - pow(1. - p, 3.) * cos(p * 5.5);
+        vec3 pos = mix(aStart, position, e);
+        sz = 1. + blur * 4.5;
+        al = mix(1., .11, blur);
+        glow = sin(p * 3.14159) * .45;
         float loose = 1. - t;
-        pos += vec3(sin(uTime * 1.3 + aSeed * 40.), cos(uTime * 1.1 + aSeed * 63.), sin(uTime * .9 + aSeed * 21.)) * (.012 + loose * .22);
-        // a band that lands nudges the particles already sitting next to it
-        vec2 dp = position.xy - uPopC;
-        float kick = uPop * (1. - uPop) * 4. * exp(-dot(dp, dp) * 3.) * step(.5, abs(aGroup - uPopG)) * t;
-        pos.xy += normalize(dp + 1e-4) * kick * .06;
-        pos.z += kick * .1;
+        pos += vec3(sin(uTime * 1.3 + aSeed * 40.), cos(uTime * 1.1 + aSeed * 63.), sin(uTime * .9 + aSeed * 21.)) * (.012 + loose * .06);
         // scrolling away sends the particles apart again
         vec3 away = normalize(vec3(position.xy, (aSeed - .5) * 2.) + 1e-4);
         pos += away * uScatter * (1.5 + aSeed * 7.);
@@ -187,21 +157,21 @@ async function start() {
         pos.z += f * .5;
         vec4 mv = modelViewMatrix * vec4(pos, 1.);
         gl_Position = projectionMatrix * mv;
-        float hit = 1. - step(.5, abs(aGroup - uFocus));
-        float pop = (1. - step(.5, abs(aGroup - uPopG))) * uPop;
-        float lit = mix(1., mix(.28, 1.8, hit), uLit) * (1. + pop * .9);
-        gl_PointSize = uSize * (.55 + aSeed * .9) * (1. + loose * .6) * (1. + hit * uLit * .35 + pop * .4) / -mv.z;
-        vColor = mix(vec3(.24, .78, .97), aColor, smoothstep(.55, 1., t)) * lit;
+        float gl = exp(-pow((position.x + position.y * .35 - uGlint) * 2.4, 2.));
+        gl_PointSize = uSize * (.55 + aSeed * .9) * sz * (1. + gl * .3) / -mv.z;
+        vColor = aColor * (1. + glow * .8 + gl * 1.2);
         vT = t;
+        vA = al;
       }`,
     fragmentShader: `
       uniform float uAlpha;
       varying vec3 vColor;
       varying float vT;
+      varying float vA;
       void main() {
         float a = smoothstep(.5, .12, length(gl_PointCoord - .5));
         if (a < .01) discard;
-        gl_FragColor = vec4(vColor * (1.1 + (1. - vT) * .3), a * uAlpha * (.55 + vT * .4));
+        gl_FragColor = vec4(vColor * 1.1, a * uAlpha * vA * (.55 + vT * .4));
       }`
   });
   const points = new THREE.Points(geo, mat);
@@ -231,7 +201,7 @@ async function start() {
   ro.observe(slot);
   layout();
 
-  // pointer: push particles and turn the mark a little (not while it is still being built)
+  // pointer: push particles and turn the mark a little (not while it is still arriving)
   const aim = { x: 0, y: 0, mx: 99, my: 99 }, turn = { k: 0 };
   hero.addEventListener('pointermove', e => {
     const r = canvas.getBoundingClientRect();
@@ -261,30 +231,21 @@ async function start() {
   new IntersectionObserver(es => { seen = es[0].isIntersecting; run(); }).observe(hero);
   document.addEventListener('visibilitychange', run);
 
-  // the build: each of the six clouds gives a small pulse at the moment it is in place
-  let tl, next = 0;
-  const join = g => {
-    u.uPopG.value = g;
-    u.uPopC.value.set(cent[g].x, cent[g].y);
-    gsap.fromTo(u.uPop, { value: 1 }, { value: 0, duration: .55, ease: 'power2.out', overwrite: true });
-  };
+  // the arrival, then one band of light across the finished mark
+  let tl;
   const play = () => {
     if (tl) tl.kill();
-    next = 0;
-    root.classList.add('build');
+    root.classList.remove('build');
+    u.uGlint.value = -9;
     gsap.to(turn, { k: 0, duration: .3, overwrite: true });
     tl = gsap.timeline({
       onComplete() {
-        while (next < 6) join(next++);
-        root.classList.remove('build');
         gsap.to(turn, { k: 1, duration: 1.2, overwrite: true });
       }
     });
-    tl.fromTo(u.uAlpha, { value: 0 }, { value: 1, duration: .9, ease: 'power1.out' })
-      .fromTo(u.uProgress, { value: 0 }, {
-        value: 1, duration: 4.4, ease: 'none',
-        onUpdate() { while (next < 6 && u.uProgress.value >= landed(next)) join(next++); }
-      }, .4);
+    tl.fromTo(u.uAlpha, { value: 0 }, { value: 1, duration: .35, ease: 'power1.out' })
+      .fromTo(u.uProgress, { value: 0 }, { value: 1, duration: DUR, ease: 'none' }, .1)
+      .fromTo(u.uGlint, { value: -3.2 }, { value: 3.2, duration: .9, ease: 'power1.inOut' }, '-=.25');
   };
   play();
 
@@ -293,7 +254,7 @@ async function start() {
 
 // without motion or without 3D the page shows the still logo
 if (!root.classList.contains('still')) start().catch(e => {
-  console.warn('Swarm 2: 3D is not available, showing the still logo.', e);
+  console.warn('Swarm: 3D is not available, showing the still logo.', e);
   root.classList.remove('build');
   root.classList.add('still');
 });
