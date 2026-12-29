@@ -73,8 +73,6 @@ code,kbd{font-family:var(--mono);font-size:.9em}
 
 /* hero: text on the left; on the right a free space for the particle mark with the agent list under it (assets/swarm.js) */
 .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:36px}
-.fine{margin-top:20px;font-size:15px;color:#b4bfd3}
-.fine a{color:var(--ink)}
 .hero,.shot{--pad:max(24px,calc(50vw - var(--w) / 2 + 24px))}
 .hero{--line:rgba(255,255,255,.1);--ok:#4fd494}
 .hero{position:relative;isolation:isolate;min-height:max(620px,min(100svh,940px));display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(24px,4vw,72px);align-items:center;padding:104px max(var(--pad),calc(50% - var(--w) / 2 + 24px)) 168px;overflow:hidden}
@@ -95,7 +93,6 @@ code,kbd{font-family:var(--mono);font-size:.9em}
 .hero .hgo svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .hero .more{font-weight:600;color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:3px}
 .hero .more:hover{border-color:var(--cyan);color:var(--cyan)}
-.hero .fine{margin-top:20px;font-size:14.5px;color:#b4bfd3}
 
 .hero .side{align-self:stretch;display:flex;flex-direction:column;gap:18px;min-height:0}
 /* the script fits the particle mark into this box; the still logo is what you see without 3D or motion */
@@ -868,7 +865,6 @@ html:not(.js) #agents .crail,html:not(.js) #agents .acts{display:none}
 <a class="hgo" href="#download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5"/></svg>Download Aziron</a>
 <a class="more" href="#agents">See how it works</a>
 </div>
-<p class="fine" id="heroFine">Requires an account on an Aziron server. <a href="#unsigned">The installers are not signed yet.</a></p>
 </div>
 <div class="side">
 <div class="slot" id="slot"><img class="ghost" src="assets/aziron-mark.svg" alt="" aria-hidden="true"></div>
@@ -1281,10 +1277,8 @@ const map = {
 };
 if (map[os]) {
   cta.innerHTML = map[os];
-  if (os === 'mac') document.getElementById('heroFine').insertAdjacentHTML('beforeend', ' Not sure which Mac you have? Apple menu &gt; About This Mac shows the chip.');
 } else if (mobile) {
   cta.innerHTML = btn('#download', 'View desktop downloads', 'btn-p') ;
-  document.getElementById('heroFine').insertAdjacentHTML('afterbegin', 'Aziron is a desktop app for macOS, Windows and Linux. ');
 }
 
 // tabs (vertical and horizontal)
@@ -1349,7 +1343,7 @@ if (!still) {
     type: 'lines,words', mask: 'lines', linesClass: 'hln', autoSplit: true,
     onSplit: s => gsap.from(s.words, { yPercent: 118, duration: 1.1, stagger: .055, ease: 'power4.out', delay: .25 })
   });
-  gsap.from('.hero .lead,.hero .cta,.hero .fine', { y: 24, autoAlpha: 0, duration: .9, stagger: .09, ease: 'power4.out', delay: .8 });
+  gsap.from('.hero .lead,.hero .cta', { y: 24, autoAlpha: 0, duration: .9, stagger: .09, ease: 'power4.out', delay: .8 });
   // scrolling: the text fades while the app window rises to full size
   gsap.to('.hcopy', { yPercent: -10, autoAlpha: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: '70% top', scrub: true } });
   gsap.from('.shot .win', { y: 70, scale: .93, ease: 'none', scrollTrigger: { trigger: '.shot', start: 'clamp(top bottom)', end: 'top 30%', scrub: .4 } });
