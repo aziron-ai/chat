@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-release="written">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -638,21 +638,22 @@ html:not(.js) #download .dpf + .dpf{border-top:1px solid var(--line2)}
 #download .file + .file .get{min-height:44px;font-size:15px}
 #download .get:focus-visible{outline:2px solid var(--blue2);outline-offset:3px}
 #download .mac-note{margin-top:14px;color:var(--dim);font-size:13.5px}
-/* the note about unsigned installers is part of the card: read it before you open the file */
-#download .warn{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:14px clamp(28px,4vw,56px);align-items:start;padding:22px clamp(24px,3.4vw,44px);border-top:1px solid rgba(245,185,74,.35);background:rgba(245,185,74,.07);color:#d5dcea;font-size:15px;line-height:1.5}
-#download .warn p{display:flex;gap:12px;align-items:flex-start}
-#download .warn .ic{width:19px;height:19px;margin-top:2px;color:#f5b94a}
-#download .warn .w0{font-size:17px;font-weight:600;color:#ffe2a8}
-#download .warn .w0 .ic{width:21px;height:21px}
+/* the version changes when GitHub names a newer release: digits of equal width keep the line still */
+[data-text=version]{font-variant-numeric:tabular-nums}
+/* help for opening the app the first time is part of the card */
+#download .first{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:14px clamp(28px,4vw,56px);align-items:start;padding:22px clamp(24px,3.4vw,44px);border-top:1px solid var(--line2);color:#d5dcea;font-size:15px;line-height:1.5}
+#download .first p{display:flex;gap:12px;align-items:flex-start}
+#download .first .ic{width:19px;height:19px;margin-top:2px;color:var(--mut)}
+#download .first h3{color:var(--ink);font-size:17px;font-weight:600;line-height:1.5;letter-spacing:0}
 #download .wl{display:grid;gap:10px}
-#download .warn.hit{animation:hit 1.8s ease-out}
-@keyframes hit{0%,25%{background:rgba(245,185,74,.3)}100%{background:rgba(245,185,74,.07)}}
-.still #download .warn.hit{animation:none;background:rgba(245,185,74,.2)}
+#download .first.hit{animation:hit 1.8s ease-out}
+@keyframes hit{0%,25%{background:rgba(75,141,248,.2)}100%{background:rgba(75,141,248,0)}}
+.still #download .first.hit{animation:none;background:rgba(75,141,248,.14)}
 #download .get.got .ic{stroke-width:2.6}
 #download .wl p{transition:color .3s}
 #download .wl [data-for]{order:2}
 #download .wl [data-for] .ic{color:currentColor}
-#download .warn a{color:var(--ink)}
+#download .first a{color:var(--ink)}
 #download .stage[data-cur=mac] .wl [data-for=mac],#download .stage[data-cur=win] .wl [data-for=win]{order:1;color:var(--ink);font-weight:600}
 #download .stage[data-cur=mac] .wl [data-for=win],#download .stage[data-cur=win] .wl [data-for=mac]{color:var(--dim)}
 /* the command line, as a slim strip under the card */
@@ -679,7 +680,7 @@ html:not(.js) #download .ct{display:none}
 /* the copy of a tab's icon that flies to the card when you choose another platform */
 .dl-flyer{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;position:fixed;z-index:60;margin:0;pointer-events:none;color:#fff;transform-origin:0 0}
 @media(max-width:900px){
-#download .dpf,#download .warn{grid-template-columns:minmax(0,1fr)}
+#download .dpf,#download .first{grid-template-columns:minmax(0,1fr)}
 #download .cmds{grid-template-columns:minmax(0,1fr)}
 #download .ct{border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}
 }
@@ -832,7 +833,6 @@ html:not(.js) #agents .crail,html:not(.js) #agents .acts{display:none}
 <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></symbol>
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
 <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
-<symbol id="i-warn" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol>
 <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
 <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
 <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.6-3.9ZM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4Z"/></symbol>
@@ -858,7 +858,7 @@ html:not(.js) #agents .crail,html:not(.js) #agents .acts{display:none}
 <section class="hero" aria-labelledby="h1">
 <canvas id="gl" aria-hidden="true"></canvas>
 <div class="hcopy">
-<p class="kick"><b>0.2.13</b>macOS, Windows and Linux</p>
+<p class="kick"><b data-text="version">0.2.13</b>macOS, Windows and Linux</p>
 <h1 id="h1">Coding agents that work <em>side by side.</em></h1>
 <p class="lead">One desktop app for the Aziron dashboard and Aziron Code, a coding agent that works in a folder on your computer. Run several agents at once, each in its own copy of your project.</p>
 <div class="cta" id="heroCta">
@@ -1150,7 +1150,7 @@ html:not(.js) #agents .crail,html:not(.js) #agents .acts{display:none}
 <div class="head">
 <div>
 <p class="kick"><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>Download</p>
-<h2 id="dl-h">Download Aziron 0.2.13.</h2>
+<h2 id="dl-h">Download Aziron <span data-text="version">0.2.13</span>.</h2>
 <p class="lead" id="dlLead">Available for macOS, Windows and Linux. You need an account on an Aziron server to sign in.</p>
 </div>
 </div>
@@ -1173,8 +1173,8 @@ html:not(.js) #agents .crail,html:not(.js) #agents .acts{display:none}
 </div>
 <div>
 <div class="files">
-<div class="file"><div><b>Apple silicon</b><code>Aziron-0.2.13-arm64.dmg</code></div><a class="get" href="https://github.com/aziron-ai/aziron/releases/download/v0.2.13/Aziron-0.2.13-arm64.dmg" aria-label="Download for macOS, Apple silicon (.dmg)"><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>Download</a></div>
-<div class="file"><div><b>Intel</b><code>Aziron-0.2.13-x64.dmg</code></div><a class="get" href="https://github.com/aziron-ai/aziron/releases/download/v0.2.13/Aziron-0.2.13-x64.dmg" aria-label="Download for macOS, Intel (.dmg)"><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>Download</a></div>
+<div class="file"><div><b>Apple silicon</b><code data-text="macArm64">Aziron-0.2.13-arm64.dmg</code></div><a class="get" data-link="macArm64" href="https://github.com/aziron-ai/aziron/releases/download/v0.2.13/Aziron-0.2.13-arm64.dmg" aria-label="Download for macOS, Apple silicon (.dmg)"><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>Download</a></div>
+<div class="file"><div><b>Intel</b><code data-text="macX64">Aziron-0.2.13-x64.dmg</code></div><a class="get" data-link="macX64" href="https://github.com/aziron-ai/aziron/releases/download/v0.2.13/Aziron-0.2.13-x64.dmg" aria-label="Download for macOS, Intel (.dmg)"><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>Download</a></div>
 </div>
 <p class="mac-note">Not sure which Mac you have? Apple menu &gt; About This Mac shows the chip.</p>
 </div>
@@ -1187,7 +1187,7 @@ html:not(.js) #agents .crail,html:not(.js) #agents .acts{display:none}
 </div>
 <div>
 <div class="files">
-<div class="file"><div><b>Installer</b><code>Aziron-Setup-0.2.13.exe</code></div><a class="get" href="https://github.com/aziron-ai/aziron/releases/download/v0.2.13/Aziron-Setup-0.2.13.exe" aria-label="Download for Windows, x64 (.exe)"><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>Download</a></div>
+<div class="file"><div><b>Installer</b><code data-text="windows">Aziron-Setup-0.2.13.exe</code></div><a class="get" data-link="windows" href="https://github.com/aziron-ai/aziron/releases/download/v0.2.13/Aziron-Setup-0.2.13.exe" aria-label="Download for Windows, x64 (.exe)"><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>Download</a></div>
 </div>
 </div>
 </div>
@@ -1199,15 +1199,15 @@ html:not(.js) #agents .crail,html:not(.js) #agents .acts{display:none}
 </div>
 <div>
 <div class="files">
-<div class="file"><div><b>AppImage</b><code>Aziron-0.2.13-x86_64.AppImage</code></div><a class="get" href="https://github.com/aziron-ai/aziron/releases/download/v0.2.13/Aziron-0.2.13-x86_64.AppImage" aria-label="Download for Linux, x64 (.AppImage)"><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>Download</a></div>
-<div class="file"><div><b>Debian package</b><code>aziron-app_0.2.13_amd64.deb</code></div><a class="get" href="https://github.com/aziron-ai/aziron/releases/download/v0.2.13/aziron-app_0.2.13_amd64.deb" aria-label="Download for Linux, x64 (.deb)"><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>Download</a></div>
+<div class="file"><div><b>AppImage</b><code data-text="linuxAppImage">Aziron-0.2.13-x86_64.AppImage</code></div><a class="get" data-link="linuxAppImage" href="https://github.com/aziron-ai/aziron/releases/download/v0.2.13/Aziron-0.2.13-x86_64.AppImage" aria-label="Download for Linux, x64 (.AppImage)"><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>Download</a></div>
+<div class="file"><div><b>Debian package</b><code data-text="linuxDeb">aziron-app_0.2.13_amd64.deb</code></div><a class="get" data-link="linuxDeb" href="https://github.com/aziron-ai/aziron/releases/download/v0.2.13/aziron-app_0.2.13_amd64.deb" aria-label="Download for Linux, x64 (.deb)"><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>Download</a></div>
 </div>
 </div>
 </div>
-<div class="warn" id="unsigned" role="note">
-<p class="w0"><svg class="ic" aria-hidden="true"><use href="#i-warn"/></svg>The installers aren&rsquo;t signed yet.</p>
+<div class="first" id="first-run" role="note">
+<h3>Opening Aziron the first time</h3>
 <div class="wl">
-<p><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>Compare the file with <a href="https://github.com/aziron-ai/aziron/releases/download/v0.2.13/checksums.txt">checksums.txt</a> first.</span></p>
+<p><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>Compare the file with <a data-link="checksums" href="https://github.com/aziron-ai/aziron/releases/download/v0.2.13/checksums.txt">checksums.txt</a> first.</span></p>
 <p data-for="mac"><svg class="ic" aria-hidden="true"><use href="#i-apple"/></svg><span>On a Mac, open Aziron once, then choose System Settings &gt; Privacy &amp; Security &gt; Open Anyway.</span></p>
 <p data-for="win"><svg class="ic" aria-hidden="true"><use href="#i-win"/></svg><span>On Windows, choose More info &gt; Run anyway.</span></p>
 </div>
@@ -1227,7 +1227,7 @@ html:not(.js) #agents .crail,html:not(.js) #agents .acts{display:none}
 </div>
 
 <div class="dnote">
-<p><a href="https://github.com/aziron-ai/aziron/releases/tag/v0.2.13">All files on the release page</a></p>
+<p><a data-link="page" href="https://github.com/aziron-ai/aziron/releases/tag/v0.2.13">All files on the release page</a></p>
 </div>
 </div>
 </section>
@@ -1237,9 +1237,9 @@ html:not(.js) #agents .crail,html:not(.js) #agents .acts{display:none}
 <footer class="foot">
 <div class="wrap">
 <a class="brand" href="#main"><img src="assets/aziron-mark.svg" width="24" height="24" alt="">Aziron</a>
-<span>Version 0.2.13</span>
-<a href="https://github.com/aziron-ai/aziron/releases/tag/v0.2.13">Release notes</a>
-<a href="https://github.com/aziron-ai/aziron/releases/download/v0.2.13/checksums.txt">checksums.txt</a>
+<span>Version <span data-text="version">0.2.13</span></span>
+<a data-link="page" href="https://github.com/aziron-ai/aziron/releases/tag/v0.2.13">Release notes</a>
+<a data-link="checksums" href="https://github.com/aziron-ai/aziron/releases/download/v0.2.13/checksums.txt">checksums.txt</a>
 <a href="#download">Download</a>
 <a href="https://github.com/aziron-ai/aziron">GitHub</a>
 <a href="#data">Your data</a>
@@ -1249,7 +1249,6 @@ html:not(.js) #agents .crail,html:not(.js) #agents .acts{display:none}
 
 <script>
 {
-const R = 'https://github.com/aziron-ai/aziron/releases/download/v0.2.13/';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // the header pulls together into a pill once you scroll
@@ -1268,18 +1267,74 @@ if (!mobile) {
   else if (/Win/i.test(plat) || /Windows/.test(ua)) os = 'win';
   else if (/Linux/i.test(plat) || /Linux|X11/.test(ua)) os = 'linux';
 }
-const cta = document.getElementById('heroCta');
-const btn = (href, label, cls, aria) => `<a class="${cls === 'btn-p' ? 'hgo' : 'more'}" href="${href}"${aria ? ` aria-label="${aria}"` : ''}>${cls === 'btn-p' ? '<svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>' : ''}${label}</a>`;
-const map = {
-  mac: btn(R + 'Aziron-0.2.13-arm64.dmg', 'Download for Mac', 'btn-p', 'Download for macOS, Apple silicon') + btn(R + 'Aziron-0.2.13-x64.dmg', 'Intel Mac', 'btn-s', 'Download for macOS, Intel'),
-  win: btn(R + 'Aziron-Setup-0.2.13.exe', 'Download for Windows', 'btn-p') + btn('#download', 'Other platforms', 'btn-s'),
-  linux: btn(R + 'Aziron-0.2.13-x86_64.AppImage', 'Download AppImage', 'btn-p', 'Download for Linux, AppImage') + btn(R + 'aziron-app_0.2.13_amd64.deb', 'Download .deb', 'btn-s', 'Download for Linux, Debian package')
+
+// The release on offer: its version, file names and links. This page names one; "offer" shows a release everywhere, all in one step
+const written = { text: {}, link: {} };
+document.querySelectorAll('[data-text]').forEach(e => { written.text[e.dataset.text] = e.textContent; });
+document.querySelectorAll('[data-link]').forEach(a => { written.link[a.dataset.link] = a.getAttribute('href'); });
+const offer = ({ text, link }) => {
+  document.querySelectorAll('[data-text]').forEach(e => { if (e.textContent !== text[e.dataset.text]) e.textContent = text[e.dataset.text]; });
+  document.querySelectorAll('[data-link]').forEach(a => { if (a.getAttribute('href') !== link[a.dataset.link]) a.setAttribute('href', link[a.dataset.link]); });
 };
-if (map[os]) {
-  cta.innerHTML = map[os];
-} else if (mobile) {
-  cta.innerHTML = btn('#download', 'View desktop downloads', 'btn-p') ;
+
+// the buttons under the title: file (or the download section), label, spoken label
+const buttons = {
+  mac: [['macArm64', 'Download for Mac', 'Download for macOS, Apple silicon'], ['macX64', 'Intel Mac', 'Download for macOS, Intel']],
+  win: [['windows', 'Download for Windows'], ['', 'Other platforms']],
+  linux: [['linuxAppImage', 'Download AppImage', 'Download for Linux, AppImage'], ['linuxDeb', 'Download .deb', 'Download for Linux, Debian package']],
+  phone: [['', 'View desktop downloads']]
+}[mobile ? 'phone' : os];
+if (buttons) {
+  const cta = document.getElementById('heroCta');
+  cta.textContent = '';
+  cta.append(...buttons.map(([file, label, spoken], i) => {
+    const a = document.createElement('a');
+    a.className = i ? 'more' : 'hgo';
+    if (file) a.dataset.link = file; else a.href = '#download';
+    if (spoken) a.setAttribute('aria-label', spoken);
+    if (!i) a.append(document.querySelector('#download .get .ic').cloneNode(true));
+    a.append(label);
+    return a;
+  }));
 }
+offer(written);
+
+// GitHub is asked once for the newest public release. Its answer is shown only when every part is as expected; otherwise the page stays as written
+const REPO = 'aziron-ai/aziron';
+const kinds = {
+  macArm64: n => n.endsWith('.dmg') && n.includes('arm64'),
+  macX64: n => n.endsWith('.dmg') && n.includes('x64'),
+  windows: n => n.endsWith('.exe') && !n.includes('arm64'),
+  linuxAppImage: n => n.endsWith('.AppImage') && n.includes('x86_64'),
+  linuxDeb: n => n.endsWith('.deb') && n.includes('amd64'),
+  checksums: n => n === 'checksums.txt'
+};
+const read = (answer) => {
+  const tag = answer.tag_name, base = `https://github.com/${REPO}/releases/`;
+  if (typeof tag !== 'string' || !/^v\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(tag) || answer.draft !== false || answer.prerelease !== false || answer.html_url !== `${base}tag/${tag}`) return null;
+  const release = { text: { version: tag.slice(1) }, link: { page: answer.html_url } };
+  for (const kind in kinds) {
+    const [file, second] = answer.assets.filter(f => kinds[kind](f.name));
+    if (!file || second || Object.values(release.text).includes(file.name) || !/^[\w.-]+$/.test(file.name) || file.browser_download_url !== `${base}download/${tag}/${file.name}`) return null;
+    release.text[kind] = file.name;
+    release.link[kind] = file.browser_download_url;
+  }
+  return release;
+};
+(async () => {
+  let late;
+  try {
+    const stop = new AbortController();
+    late = setTimeout(() => stop.abort(), 8000);
+    const answer = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { credentials: 'omit', signal: stop.signal });
+    const newest = answer.status === 200 && read(await answer.json());
+    if (newest) {
+      offer(newest);
+      document.documentElement.dataset.release = 'latest';
+    }
+  } catch (e) { /* no usable answer: the page stays as written */ }
+  clearTimeout(late);
+})();
 
 // tabs (vertical and horizontal)
 const tabs = (list) => {
@@ -1536,7 +1591,7 @@ function show(name, from) {
   const old = panels[cur], next = panels[name];
   const h0 = stage.offsetHeight;
   cur = name;
-  stage.dataset.cur = name;                    // the note lights the line for this platform
+  stage.dataset.cur = name;                    // the help lights the line for this platform
   otabs.forEach(t => { const on = t.dataset.os === name; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
   for (const k in panels) panels[k].hidden = k !== name;
   movePill(!!from);
@@ -1594,19 +1649,19 @@ ct.forEach((t, i) => {
   });
 });
 
-// after Download is pressed: its icon becomes a check and the note lights up
-const warn = document.getElementById('unsigned');
+// after Download is pressed: its icon becomes a check and the help for the first start lights up
+const help = document.getElementById('first-run');
 document.querySelectorAll('#download .get').forEach(a => {
   let timer;
   a.addEventListener('click', () => {
     const use = a.querySelector('use');
     use.setAttribute('href', '#i-check');
     a.classList.add('got');
-    warn.classList.remove('hit');
-    void warn.offsetWidth;                      // so the light plays again on a second click
-    warn.classList.add('hit');
+    help.classList.remove('hit');
+    void help.offsetWidth;                      // so the light plays again on a second click
+    help.classList.add('hit');
     clearTimeout(timer);
-    timer = setTimeout(() => { use.setAttribute('href', '#i-dl'); a.classList.remove('got'); warn.classList.remove('hit'); }, 2600);
+    timer = setTimeout(() => { use.setAttribute('href', '#i-dl'); a.classList.remove('got'); help.classList.remove('hit'); }, 2600);
   });
 });
 
@@ -1655,7 +1710,7 @@ if (!still) {
       .set(scan, { autoAlpha: 0 }, 1.3)
       .fromTo(icon, { opacity: .45, scale: .8 }, { opacity: 1, scale: 1, duration: .5, ease: 'back.out(2.2)' }, 1.3);
   }
-  // the note and the command row come in with the card itself, so no part of it stands empty; the files follow while the icon is still settling
+  // the help and the command row come in with the card itself, so no part of it stands empty; the files follow while the icon is still settling
   tl.to(rest, { autoAlpha: 1, x: 0, duration: .45, ease: 'power2.out', stagger: .07 }, .35);
   ScrollTrigger.create({ trigger: stage, start: 'top 78%', once: true, onEnter: () => tl.play() });
   // choosing another platform before the entrance ends: finish it at once

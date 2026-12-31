@@ -14,4 +14,4 @@ python3 -m http.server 8000
 
 then open http://localhost:8000/.
 
-Release links point to `https://github.com/aziron-ai/aziron/releases/download/v0.2.13/`. To release a new version, update the version number and the five file names in `index.html`.
+The page always offers the newest public release of Aziron. When it loads, it asks GitHub for that release and fills in the version, the file names and the links, so a new release needs no change here. The release written in `index.html` is what the page shows if GitHub does not answer or JavaScript is off. Move it forward when a release is published: replace its version number everywhere in `index.html`.
