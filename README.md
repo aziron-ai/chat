@@ -14,4 +14,4 @@ python3 -m http.server 8000
 
 then open http://localhost:8000/.
 
-Release links point to `https://github.com/aziron-ai/aziron/releases/download/v0.2.10/`. To release a new version, update the version number and the five file names in `index.html`.
+Release links point to `https://github.com/aziron-ai/aziron/releases/download/v0.2.13/`. To release a new version, update the version number and the five file names in `index.html`.
